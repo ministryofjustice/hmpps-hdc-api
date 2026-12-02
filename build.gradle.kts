@@ -39,7 +39,9 @@ dependencies {
   implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1")
 
   // To help override SAR
-  implementation("uk.gov.justice.service.hmpps:hmpps-subject-access-request-lib:2.10.0")
+  implementation("uk.gov.justice.service.hmpps:hmpps-subject-access-request-lib:2.11.0")
+  // fix ASM modules for CVE-2026-110591, CVE-2026-110270 and CVE-2026-110262.
+  implementation(platform("org.ow2.asm:asm-bom:9.11.1"))
 
   // New in Spring Boot 4: Dedicated starter for HTTP clients
   implementation("org.springframework.boot:spring-boot-starter-webclient")
@@ -51,7 +53,7 @@ dependencies {
   testImplementation("org.mockito.kotlin:mockito-kotlin:6.4.0")
 
   // Test dependencies
-  testImplementation("org.awaitility:awaitility-kotlin:4.3.0")
+  testImplementation("org.awaitility:awaitility-kotlin:4.4.0")
   testImplementation("io.jsonwebtoken:jjwt-api:0.13.0")
   testImplementation("io.jsonwebtoken:jjwt-impl:0.13.0")
   testImplementation("io.jsonwebtoken:jjwt-orgjson:0.13.0")
@@ -60,7 +62,7 @@ dependencies {
   testImplementation("com.h2database:h2")
   testImplementation("org.testcontainers:testcontainers-localstack:2.0.5")
   testImplementation("org.testcontainers:testcontainers-postgresql:2.0.5")
-  testImplementation("uk.gov.justice.service.hmpps:hmpps-subject-access-request-test-support:2.10.0")
+  testImplementation("uk.gov.justice.service.hmpps:hmpps-subject-access-request-test-support:2.11.0")
   testImplementation("uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-starter-test:3.1.0")
   testImplementation("org.wiremock:wiremock-standalone:3.13.2")
   testImplementation("org.springframework.boot:spring-boot-webtestclient")
@@ -89,11 +91,13 @@ configurations {
   testImplementation {
     exclude(group = "org.junit.vintage")
     exclude(group = "org.mozilla:rhino")
+    exclude(group = "com.vaadin.external.google", module = "android-json")
   }
 
   matching { it.name == "detekt" }.all {
     resolutionStrategy.eachDependency {
       if (requested.group == "org.jetbrains.kotlin") {
+        @Suppress("UnstableApiUsage")
         useVersion(dev.detekt.gradle.plugin.getSupportedKotlinVersion())
       }
     }
