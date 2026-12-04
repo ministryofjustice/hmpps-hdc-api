@@ -17,8 +17,10 @@ class SubjectAccessRequestService(
 ) : HmppsPrisonSubjectAccessRequestService {
   override fun getPrisonContentFor(prn: String, fromDate: LocalDate?, toDate: LocalDate?): HmppsSubjectAccessRequestContent? {
     val licences = licenceRepository.findAllByPrisonNumber(prn)
-    val licenceVersions = licenceVersionRepository.findAllByPrisonNumber(prn)
+    val licenceVersions = licenceVersionRepository.findAllByPrisonNumberAndTimestampBetween(prn, fromDate?.atStartOfDay(), toDate?.atStartOfDay())
 
+    println("fucking licences: ${licences.size}")
+    println("fucking licence versions: ${licenceVersions.size}")
     return if (licences.isEmpty() && licenceVersions.isEmpty()) {
       null
     } else {

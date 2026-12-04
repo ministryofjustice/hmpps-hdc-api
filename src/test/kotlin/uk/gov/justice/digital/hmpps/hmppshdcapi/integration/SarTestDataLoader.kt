@@ -30,9 +30,10 @@ class SarTestDataLoader(
     val deletedAt: LocalDateTime? = null,
   )
 
-  val decTimestamp = LocalDateTime.of(2023, 12, 3, 11, 1, 35, 913_000_000)
-  val marTimestamp = LocalDateTime.of(2023, 3, 8, 11, 27, 45, 257_000_000)
-  val octTimestamp = LocalDateTime.of(2023, 10, 3, 11, 1, 35, 913_000_000)
+  val decTimestamp: LocalDateTime = LocalDateTime.of(2023, 12, 3, 11, 1, 35, 913_000_000)
+  val marTimestamp: LocalDateTime = LocalDateTime.of(2023, 3, 8, 11, 27, 45, 257_000_000)
+  val octTimestamp: LocalDateTime = LocalDateTime.of(2023, 10, 3, 11, 1, 35, 913_000_000)
+  val outsideSarRangeTimeStamp: LocalDateTime = LocalDateTime.of(2022, 4, 30, 10, 28, 54, 736_000_000)
 
   val cases = listOf(
     Case(
@@ -131,6 +132,15 @@ class SarTestDataLoader(
       version = 3,
       varyVersion = 1,
       timestamp = decTimestamp,
+    ),
+    Case(
+      id = 1543,
+      variationId = 243,
+      jsonFile = "outside-sar-request-date-range",
+      bookingId = 20,
+      version = 1,
+      varyVersion = 1,
+      timestamp = outsideSarRangeTimeStamp,
     ),
   )
 

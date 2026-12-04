@@ -32,7 +32,7 @@ class SubjectAccessRequestServiceTest {
   @Test
   fun `by prison number`() {
     whenever(licenceRepository.findAllByPrisonNumber("T1234TS")).thenReturn(listOf(aCas2ApprovedPremisesLicence()))
-    whenever(licenceVersionRepository.findAllByPrisonNumber("T1234TS")).thenReturn(listOf(aLicenceVersion()))
+    whenever(licenceVersionRepository.findAllByPrisonNumberAndTimestampBetween("T1234TS", null, null)).thenReturn(listOf(aLicenceVersion()))
 
     // Get actual response from service
     val actualResponse = service.getPrisonContentFor("T1234TS", null, null)
