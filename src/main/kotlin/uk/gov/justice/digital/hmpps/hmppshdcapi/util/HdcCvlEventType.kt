@@ -15,4 +15,5 @@ enum class HdcCvlEventType {
   RISK_CHECKS_FAILED,
   ELIGIBLE,
   INELIGIBLE,
+  RESET,
 }
