@@ -1947,6 +1947,224 @@
           }
         }
       }
+    },
+    {
+      "licenceId": 1543,
+      "stage": "PROCESSING_RO",
+      "version": 1,
+      "transitionDate": "2021-08-06T15:06:37.188",
+      "varyVersion": 0,
+      "additionalConditionsVersion": 2,
+      "standardConditionsVersion": 2,
+      "licenceInCvl": false,
+      "licence": {
+        "eligibility": {
+          "crdTime": {
+            "decision": "No"
+          },
+          "excluded": {
+            "decision": "No"
+          },
+          "suitability": {
+            "decision": "No"
+          }
+        },
+        "bassReferral": {
+          "bassOffer": {
+            "bassAccepted": "Yes",
+            "bassOfferDetails": ""
+          },
+          "bassRequest": {
+            "bassRequested": "Yes",
+            "specificArea": "Yes",
+            "additionalInformation": "good",
+            "proposedCounty": "North Hants",
+            "proposedTown": "big town"
+          },
+          "bassAreaCheck": {
+            "approvedPremisesRequiredYesNo": "No",
+            "bassAreaCheckSeen": "true",
+            "bassAreaReason": "It's fine",
+            "bassAreaSuitable": "Yes"
+          }
+        },
+        "proposedAddress": {
+          "addressProposed": {
+            "decision": "No"
+          },
+          "optOut": {
+            "decision": "No"
+          },
+          "rejections": [
+            {
+              "address": {
+                "addressLine1": "12 Mill lane",
+                "addressLine2": "The Cliffs",
+                "addressTown": "aaaaa",
+                "postCode": "FC15 3AA",
+                "occupier": {
+                  "relationship": "Brother",
+                  "isOffender": "Yes"
+                },
+                "residents": [
+                  {
+                    "age": "21",
+                    "lastName": "Relation",
+                    "relationship": "Mother"
+                  }
+                ],
+                "additionalInformation": "Other information",
+                "residentOffenceDetails": "",
+                "cautionedAgainstResident": "No"
+              },
+              "addressReview": {
+                "curfewAddressReview": {
+                  "version": "2",
+                  "addressReviewComments": "",
+                  "electricity": "Yes",
+                  "homeVisitConducted": "Yes"
+                }
+              },
+              "riskManagement": {
+                "proposedAddressSuitable": "Yes",
+                "unsuitableReason": "not suitable due to...",
+                "manageInTheCommunity": "Yes",
+                "manageInTheCommunityNotPossibleReason": "cannot manage in the community due to...",
+                "hasConsideredChecks": "Yes"
+              },
+              "withdrawalReason": "withdrawAddress"
+            },
+            {
+              "address": {
+                "addressLine1": "12 Mill wood",
+                "addressLine2": "Thew wood",
+                "addressTown": "aaaaa",
+                "postCode": "PC15 3AA",
+                "occupier": {
+                  "relationship": "Brother"
+                },
+                "residents": [
+                  {
+                    "age": "21",
+                    "lastName": "BBBB",
+                    "relationship": "Brother "
+                  }
+                ],
+                "additionalInformation": "aaaaaa",
+                "residentOffenceDetails": "",
+                "cautionedAgainstResident": "No"
+              },
+              "addressReview": {
+                "curfewAddressReview": {
+                  "version": "2",
+                  "addressReviewComments": "some details",
+                  "consentHavingSpoken": "Yes",
+                  "electricity": "Yes",
+                  "homeVisitConducted": "Yes"
+                }
+              },
+              "riskManagement": {},
+              "withdrawalReason": "withdrawAddress"
+            },
+            {
+              "address": {
+                "addressLine1": "12 Mill road",
+                "addressLine2": "East Side",
+                "addressTown": "aaaaa",
+                "postCode": "PC15 3AA",
+                "occupier": {
+                  "relationship": "Brother"
+                },
+                "residents": [
+                  {
+                    "age": "54",
+                    "lastName": "CCC",
+                    "relationship": "Mother"
+                  }
+                ],
+                "additionalInformation": "",
+                "residentOffenceDetails": "",
+                "cautionedAgainstResident": "No"
+              },
+              "addressReview": {
+                "curfewAddressReview": {
+                  "version": "1",
+                  "addressReviewComments": "",
+                  "consent": "Yes",
+                  "electricity": "Yes",
+                  "homeVisitConducted": "Yes"
+                }
+              },
+              "riskManagement": {},
+              "withdrawalReason": "withdrawAddress"
+            }
+          ]
+        },
+        "curfew": {
+          "addressWithdrawn": {
+            "enterNewAddress": "No"
+          },
+          "approvedPremises": {
+            "required": "No"
+          }
+        },
+        "risk": {
+          "riskManagement": {
+            "version": "1"
+          }
+        },
+        "approval": {
+          "release": {
+            "decision": "No",
+            "decisionMakerLastName": "DecisionMaker",
+            "reasonForDecision": "problem",
+            "reason": [
+              "addressUnsuitable"
+            ]
+          },
+          "consideration": {
+            "decision": "Yes"
+          }
+        },
+        "finalChecks": {
+          "onRemand": {
+            "decision": "No"
+          },
+          "seriousOffence": {
+            "decision": "No"
+          },
+          "undulyLenientSentence": {
+            "decision": "No"
+          },
+          "confiscationOrder": {
+            "decision": "No"
+          },
+          "segregation": {
+            "decision": "No"
+          },
+          "refusal": {
+            "decision": "No"
+          }
+        },
+        "bassRejections": [
+          {
+            "bassRequest": {
+              "bassRequested": "Yes",
+              "specificArea": "Yes",
+              "additionalInformation": "Something else",
+              "proposedCounty": "County",
+              "proposedTown": "Town"
+            },
+            "bassAreaCheck": {
+              "approvedPremisesRequiredYesNo": "No",
+              "bassAreaCheckSeen": "true",
+              "bassAreaReason": "they can't stay there",
+              "bassAreaSuitable": "No"
+            },
+            "rejectionReason": "area"
+          }
+        ]
+      }
     }
   ],
   "licenceVersions": [

@@ -24,6 +24,16 @@ interface LicenceVersionRepository :
   fun findAllByPrisonNumber(prisonNumber: String): List<LicenceVersion>
   fun findAllByBookingIdAndDeletedAtIsNull(bookingId: Long): List<LicenceVersion>
 
+  @Query(
+    """
+            SELECT l FROM LicenceVersion l 
+            WHERE l.prisonNumber = :prisonNumber
+            AND (cast(:fromDate as timestamp) IS NULL OR l.timestamp >= :fromDate)
+            AND (cast(:toDate as timestamp) IS NULL OR l.timestamp <= :toDate)
+    """,
+  )
+  fun findAllByPrisonNumberAndTimestampBetween(prisonNumber: String, fromDate: LocalDateTime?, toDate: LocalDateTime?): List<LicenceVersion>
+
   @Modifying
   @Query("update LicenceVersion lv set lv.deletedAt = ?1 where lv.bookingId in ?2 and lv.deletedAt is null")
   fun softDeleteAllLicencesByBookingID(now: LocalDateTime, bookingIds: List<Long>)

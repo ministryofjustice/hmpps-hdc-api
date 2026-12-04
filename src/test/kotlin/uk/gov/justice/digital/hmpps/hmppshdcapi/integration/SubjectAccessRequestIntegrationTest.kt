@@ -15,6 +15,7 @@ import uk.gov.justice.digital.hmpps.subjectaccessrequest.SarIntegrationTestHelpe
 import uk.gov.justice.digital.hmpps.subjectaccessrequest.SarIntegrationTestHelperConfig
 import uk.gov.justice.digital.hmpps.subjectaccessrequest.SarJpaEntitiesTest
 import uk.gov.justice.digital.hmpps.subjectaccessrequest.SarReportTest
+import java.time.LocalDate
 import javax.sql.DataSource
 
 @Import(SarIntegrationTestHelperConfig::class)
@@ -45,6 +46,10 @@ class SubjectAccessRequestIntegrationTest :
   override fun getEntityManagerInstance(): EntityManager = entityManager
 
   override fun getPrn(): String = SAR_PRN
+
+  override fun getFromDate(): LocalDate = LocalDate.of(2022, 5, 1)
+
+  override fun getToDate(): LocalDate = LocalDate.of(2026, 8, 14)
 
   override fun setupTestData() {
     sarTestDataLoader.load()
