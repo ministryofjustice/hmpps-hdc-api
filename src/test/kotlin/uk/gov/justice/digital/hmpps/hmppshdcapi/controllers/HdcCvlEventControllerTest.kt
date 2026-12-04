@@ -54,9 +54,11 @@ class HdcCvlEventControllerTest {
   @ParameterizedTest
   @EnumSource(HdcCvlEventType::class)
   fun `queue an HDC to CVL event`(eventType: HdcCvlEventType) {
+    // Given
     val request = request.copy(eventType = eventType, reason = "Offender ${eventType.name.lowercase()}")
     whenever(hdcCvlEventPublisher.publish(request)).thenReturn(publishedEvent)
 
+    // When
     mvc.perform(
       post("/licences/cvl-events")
         .contentType(MediaType.APPLICATION_JSON)
@@ -65,6 +67,7 @@ class HdcCvlEventControllerTest {
     )
       .andExpect(status().isOk)
 
+    // Then
     verify(hdcCvlEventPublisher, times(1)).publish(request)
   }
 

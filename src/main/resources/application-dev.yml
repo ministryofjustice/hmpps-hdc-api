@@ -39,3 +39,7 @@ hmpps.sqs:
   topics:
     domainevents:
       arn: arn:aws:sns:eu-west-2:000000000000:domainevents-topic
+
+springdoc:
+  api-docs:
+    enabled: true

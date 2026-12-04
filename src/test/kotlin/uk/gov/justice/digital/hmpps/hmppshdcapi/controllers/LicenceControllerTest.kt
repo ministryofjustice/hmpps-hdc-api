@@ -54,17 +54,20 @@ class LicenceControllerTest {
 
   @Test
   fun `get a licence by booking id`() {
-    whenever(licenceService.getByBookingId(1)).thenReturn(aLicence)
+    // Given
+    whenever(licenceService.getByBookingIdV1(1)).thenReturn(aLicence)
 
+    // When
     val result = mvc.perform(MockMvcRequestBuilders.get("/licence/hdc/1").accept(MediaType.APPLICATION_JSON))
       .andExpect(MockMvcResultMatchers.status().isOk)
       .andExpect(MockMvcResultMatchers.content().contentType(MediaType.APPLICATION_JSON))
       .andReturn()
 
+    // Then
     assertThat(result.response.contentAsString)
       .isEqualTo(mapper.writeValueAsString(aLicence))
 
-    verify(licenceService, times(1)).getByBookingId(1)
+    verify(licenceService, times(1)).getByBookingIdV1(1)
   }
 
   private companion object {
