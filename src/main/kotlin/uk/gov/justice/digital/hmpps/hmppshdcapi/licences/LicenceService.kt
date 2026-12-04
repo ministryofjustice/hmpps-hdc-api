@@ -16,6 +16,23 @@ class LicenceService(
   private val licenceRepository: LicenceRepository,
   private val hdcStatusService: HdcStatusService,
 ) {
+
+  @Deprecated("Use getByBookingId")
+  fun getByBookingIdV1(bookingId: Long): HdcLicence? {
+    val licences = licenceRepository.findByBookingIds(listOf(bookingId))
+
+    if (licences.isEmpty()) {
+      throw NoDataFoundException("licence", "booking id", bookingId)
+    }
+
+    val licence = licences.first()
+
+    val licenceData = licence.licence ?: throw NoDataFoundException("licence data", "booking id", bookingId)
+    val status = hdcStatusService.getForBookingV1(bookingId, licence)
+
+    return buildHdcLicence(licence, licenceData, status, pauseReasonType = null)
+  }
+
   fun getByBookingId(bookingId: Long): HdcLicence? {
     val licences = licenceRepository.findByBookingIds(listOf(bookingId))
 
@@ -26,7 +43,18 @@ class LicenceService(
     val licence = licences.first()
 
     val licenceData = licence.licence ?: throw NoDataFoundException("licence data", "booking id", bookingId)
+    val status = hdcStatusService.getForBooking(bookingId, licence)
+    val pauseReasonType = hdcStatusService.determinePauseType(licenceData)
 
+    return buildHdcLicence(licence, licenceData, status, pauseReasonType)
+  }
+
+  private fun buildHdcLicence(
+    licence: Licence,
+    licenceData: LicenceData,
+    status: HdcStatus,
+    pauseReasonType: PauseReasonType?,
+  ): HdcLicence {
     val cas2Referral = licenceData.bassReferral
     val curfew = licenceData.curfew
     val proposedAddress = licenceData.proposedAddress
@@ -48,9 +76,17 @@ class LicenceService(
       firstNightCurfewHours = curfew?.firstNight?.let { transformToModelFirstNight(it) },
       // curfewHours referred to as curfewTimes in CVL as going forward a more suitable name and had to distinguish between the two different curfew data formats
       curfewTimes = curfewTimes,
-      status = hdcStatusService.getForBooking(bookingId, licence),
+      status = status,
+      pauseReasonType = pauseReasonType,
       proposeAddressType = getProposeAddressType(curfew, cas2Referral, proposedAddress),
     )
+  }
+
+  @Deprecated("Use getHdcStatuses")
+  fun getHdcStatusesV1(bookingIds: List<Long>): List<BookingHdcStatus> {
+    val ids = bookingIds.distinct()
+    val licences = licenceRepository.findByBookingIds(ids)
+    return hdcStatusService.getForBookingIdsV1(ids, licences)
   }
 
   fun getHdcStatuses(bookingIds: List<Long>): List<BookingHdcStatus> {

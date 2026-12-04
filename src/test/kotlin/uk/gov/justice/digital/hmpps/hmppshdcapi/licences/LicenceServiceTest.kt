@@ -37,7 +37,7 @@ class LicenceServiceTest {
   @Test
   fun `will retrieve HDC licence with an approved preferred address`() {
     whenever(licenceRepository.findByBookingIds(listOf(54321L))).thenReturn(listOf(TestData.aCurfewApprovedPremisesRequiredLicence()))
-    whenever(hdcStatusService.getForBooking(54321L, TestData.aCurfewApprovedPremisesRequiredLicence())).thenReturn(HdcStatus.ELIGIBILITY_CHECKS_COMPLETE)
+    whenever(hdcStatusService.getForBooking(54321L, TestData.aCurfewApprovedPremisesRequiredLicence())).thenReturn(HdcStatus.RISK_CHECKS_COMPLETE)
 
     val result = service.getByBookingId(54321L)
 
@@ -111,7 +111,7 @@ class LicenceServiceTest {
   @Test
   fun `will retrieve HDC licence with an approved Cas2 address`() {
     whenever(licenceRepository.findByBookingIds(listOf(54321L))).thenReturn(listOf(TestData.aCas2ApprovedPremisesLicence()))
-    whenever(hdcStatusService.getForBooking(54321L, TestData.aCas2ApprovedPremisesLicence())).thenReturn(HdcStatus.ELIGIBILITY_CHECKS_COMPLETE)
+    whenever(hdcStatusService.getForBooking(54321L, TestData.aCas2ApprovedPremisesLicence())).thenReturn(HdcStatus.RISK_CHECKS_COMPLETE)
 
     val result = service.getByBookingId(54321L)
 
@@ -187,7 +187,7 @@ class LicenceServiceTest {
   @Test
   fun `will retrieve HDC licence with a Cas2 address`() {
     whenever(licenceRepository.findByBookingIds(listOf(54321L))).thenReturn(listOf(TestData.aCas2Licence()))
-    whenever(hdcStatusService.getForBooking(54321L, TestData.aCas2Licence())).thenReturn(HdcStatus.ELIGIBILITY_CHECKS_COMPLETE)
+    whenever(hdcStatusService.getForBooking(54321L, TestData.aCas2Licence())).thenReturn(HdcStatus.RISK_CHECKS_COMPLETE)
 
     val result = service.getByBookingId(54321L)
 
@@ -257,7 +257,7 @@ class LicenceServiceTest {
       ),
     )
 
-    assertThat(result?.status).isEqualTo(HdcStatus.ELIGIBILITY_CHECKS_COMPLETE)
+    assertThat(result?.status).isEqualTo(HdcStatus.RISK_CHECKS_COMPLETE)
 
     verify(licenceRepository, times(1)).findByBookingIds(listOf(54321L))
   }
@@ -265,7 +265,7 @@ class LicenceServiceTest {
   @Test
   fun `will retrieve HDC licence with a preferred address`() {
     whenever(licenceRepository.findByBookingIds(listOf(54321L))).thenReturn(listOf(TestData.aPreferredAddressLicence()))
-    whenever(hdcStatusService.getForBooking(54321L, TestData.aPreferredAddressLicence())).thenReturn(HdcStatus.ELIGIBILITY_CHECKS_COMPLETE)
+    whenever(hdcStatusService.getForBooking(54321L, TestData.aPreferredAddressLicence())).thenReturn(HdcStatus.RISK_CHECKS_COMPLETE)
 
     val result = service.getByBookingId(54321L)
 
@@ -341,7 +341,7 @@ class LicenceServiceTest {
   @Test
   fun `will correctly format a short Cas2 address`() {
     whenever(licenceRepository.findByBookingIds(listOf(54321L))).thenReturn(listOf(TestData.aCas2LicenceWithShortAddress()))
-    whenever(hdcStatusService.getForBooking(54321L, TestData.aCas2LicenceWithShortAddress())).thenReturn(HdcStatus.ELIGIBILITY_CHECKS_COMPLETE)
+    whenever(hdcStatusService.getForBooking(54321L, TestData.aCas2LicenceWithShortAddress())).thenReturn(HdcStatus.RISK_CHECKS_COMPLETE)
 
     val result = service.getByBookingId(54321L)
 
@@ -362,7 +362,7 @@ class LicenceServiceTest {
   @Test
   fun `will return null for curfewTimes when a single curfew time is null`() {
     whenever(licenceRepository.findByBookingIds(listOf(54321L))).thenReturn(listOf(TestData.aLicenceWithSingleMissingCurfewHour()))
-    whenever(hdcStatusService.getForBooking(54321L, TestData.aLicenceWithSingleMissingCurfewHour())).thenReturn(HdcStatus.ELIGIBILITY_CHECKS_COMPLETE)
+    whenever(hdcStatusService.getForBooking(54321L, TestData.aLicenceWithSingleMissingCurfewHour())).thenReturn(HdcStatus.RISK_CHECKS_COMPLETE)
 
     val result = service.getByBookingId(54321L)
 
@@ -376,7 +376,7 @@ class LicenceServiceTest {
   @Test
   fun `will return null for curfewTimes when multiple curfew times are null`() {
     whenever(licenceRepository.findByBookingIds(listOf(54321L))).thenReturn(listOf(TestData.aLicenceWithMultipleMissingCurfewHours()))
-    whenever(hdcStatusService.getForBooking(54321L, TestData.aLicenceWithMultipleMissingCurfewHours())).thenReturn(HdcStatus.ELIGIBILITY_CHECKS_COMPLETE)
+    whenever(hdcStatusService.getForBooking(54321L, TestData.aLicenceWithMultipleMissingCurfewHours())).thenReturn(HdcStatus.RISK_CHECKS_COMPLETE)
     val result = service.getByBookingId(54321L)
 
     assertThat(result?.curfewTimes).isEqualTo(
@@ -726,7 +726,7 @@ class LicenceServiceTest {
 
       val expectedStatuses = listOf(
         BookingHdcStatus(1L, HdcStatus.APPROVED),
-        BookingHdcStatus(2L, HdcStatus.ELIGIBILITY_CHECKS_COMPLETE),
+        BookingHdcStatus(2L, HdcStatus.RISK_CHECKS_COMPLETE),
       )
 
       whenever(licenceRepository.findByBookingIds(ids)).thenReturn(licences)
@@ -750,7 +750,7 @@ class LicenceServiceTest {
       )
 
       val expectedStatuses = listOf(
-        BookingHdcStatus(1L, HdcStatus.NOT_STARTED),
+        BookingHdcStatus(1L, HdcStatus.UNDETERMINED),
         BookingHdcStatus(2L, HdcStatus.RISK_CHECKS_COMPLETE),
       )
 

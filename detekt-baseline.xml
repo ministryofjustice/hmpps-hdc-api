@@ -51,6 +51,8 @@
     <ID>MaxLineLength:V2Conditions.kt:text = "To make any device capable of making or storing digital images (including a camera and a mobile phone with a camera function) available for inspection on request by your supervising officer and/or a police officer."</ID>
     <ID>MaxLineLength:V2Conditions.kt:text = "You are subject to alcohol monitoring. Your alcohol intake will be electronically monitoring for a period of [INSERT TIMEFRAME AND END DATE], and you may not consume units of alcohol, unless otherwise permitted by your supervising officer."</ID>
     <ID>MaxLineLength:V2Conditions.kt:text = "You will be subject to trail monitoring. Your whereabouts will be electronically monitored by GPS Satellite Tagging, ending on [INSERT END DATE], and you must cooperate with the monitoring as directed by your supervising officer unless otherwise authorised by your supervising officer."</ID>
+    <ID>ReturnCount:HdcStatusService.kt:HdcStatusService$fun isCas2RequestWithdrawn: Boolean</ID>
+    <ID>ReturnCount:HdcStatusService.kt:HdcStatusService$private fun isBassAreaCheckDone: Boolean</ID>
     <ID>ReturnCount:LicenceConditionFieldMerger.kt:LicenceConditionFieldMerger$fun mergeIfRequired: Map&lt;String, Any&gt;</ID>
     <ID>ReturnCount:LicenceConditionRenderer.kt:LicenceConditionRenderer$fun renderConditions: List&lt;ConvertedBespokeCondition&gt;</ID>
     <ID>ReturnCount:LicenceService.kt:LicenceService$fun getProposeAddressType: AddressType?</ID>
@@ -61,6 +63,7 @@
     <ID>ThrowsCount:MigrationProcessService.kt:MigrationProcessService$private fun processLicence</ID>
     <ID>ThrowsCount:MigrationRequestService.kt:MigrationRequestService$fun validate</ID>
     <ID>TooGenericExceptionCaught:MigrationProcessService.kt:MigrationProcessService$e: Exception</ID>
+    <ID>TooManyFunctions:HdcStatusService.kt:HdcStatusService</ID>
     <ID>TooManyFunctions:MigrationProcessService.kt:MigrationProcessService</ID>
     <ID>TooManyFunctions:MigrationRepository.kt:MigrationRepository : CrudRepository</ID>
     <ID>TooManyFunctions:MigrationRequestService.kt:MigrationRequestService</ID>

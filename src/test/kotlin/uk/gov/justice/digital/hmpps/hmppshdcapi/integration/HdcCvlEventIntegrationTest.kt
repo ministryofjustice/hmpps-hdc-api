@@ -20,6 +20,7 @@ class HdcCvlEventIntegrationTest : SqsIntegrationTestBase() {
   @ParameterizedTest
   @EnumSource(HdcCvlEventType::class)
   fun `receive request from HDC and raise event to queue`(eventType: HdcCvlEventType) {
+    // Given
     val requestBody = mapOf(
       "eventType" to eventType,
       "licenceId" to 123,
@@ -29,15 +30,17 @@ class HdcCvlEventIntegrationTest : SqsIntegrationTestBase() {
       "reason" to "Offender ${eventType.name.lowercase()}",
     )
 
-    webTestClient.post()
+    // When
+    val results = webTestClient.post()
       .uri("/licences/cvl-events")
       .contentType(MediaType.APPLICATION_JSON)
       .accept(MediaType.APPLICATION_JSON)
       .headers(setAuthorisation(roles = listOf("ROLE_HDC_ADMIN")))
       .bodyValue(requestBody)
       .exchange()
-      .expectStatus().isOk
 
+    // Then
+    results.expectStatus().isOk
     await untilCallTo { getNumberOfMessagesCurrentlyOnHdcCvlQueue() } matches { it == 1 }
 
     val response = hdcCvlEventsQueue.sqsClient.receiveMessage(

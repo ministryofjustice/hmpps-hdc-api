@@ -111,7 +111,7 @@ class LicenceController(private val licenceService: LicenceService) {
   )
   fun getHdcLicenceByBookingId(
     @PathVariable("bookingId") bookingId: Long,
-  ) = licenceService.getByBookingId(bookingId)
+  ) = licenceService.getByBookingIdV1(bookingId)
 
   @PostMapping(value = ["/hdc/status"], consumes = [MediaType.APPLICATION_JSON_VALUE])
   @ResponseBody
@@ -157,5 +157,5 @@ class LicenceController(private val licenceService: LicenceService) {
   )
   fun getHdcStatuses(
     @Parameter(required = true) @Valid @RequestBody bookingIds: List<Long>,
-  ) = licenceService.getHdcStatuses(bookingIds)
+  ) = licenceService.getHdcStatusesV1(bookingIds)
 }
